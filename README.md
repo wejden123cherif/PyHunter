@@ -238,4 +238,4 @@ Inspect screenshots for usernames, local paths, credentials, real indicators, an
 
 **LinkedIn project description:** Academic SOC threat-hunting toolkit that analyzes authorized network and host evidence, applies configurable detection rules, enriches indicators, and produces evidence-linked investigation reports for analyst review.
 
-Created by **Maram Raboudi and Wejden Cherif** for the CyberOps Project 2 academic work at TEK-UP University. See the [repository history](https://github.com/wejden123cherif/PyHunter/commits/main) for commit-level attribution.
+Created by **Wejden Cherif** for the CyberOps Project 2 academic work at TEK-UP University. See the [repository history](https://github.com/wejden123cherif/PyHunter/commits/main) for commit-level attribution.
