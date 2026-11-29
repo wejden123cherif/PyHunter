@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: pyhunter
+Version: 0.1.0
+Summary: Python-based network threat hunting tool
+Requires-Python: >=3.11
+Requires-Dist: scapy
+Requires-Dist: PyYAML
+Requires-Dist: requests
+Requires-Dist: Flask
+Requires-Dist: python-evtx
+Requires-Dist: python-dotenv
+Requires-Dist: tzdata

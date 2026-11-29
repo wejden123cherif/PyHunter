@@ -1,0 +1,36 @@
+
+{
+  "feed_name": "PyHunter Local Test Intelligence Feed",
+  "feed_version": "2.0",
+  "description": "Synthetic indicators for validation and demonstration.",
+  "indicators": [
+    {
+      "indicator": "198.51.100.23",
+      "type": "ip",
+      "threat_type": "simulated_brute_force_source",
+      "confidence": 90,
+      "source_reliability": 0.95,
+      "source": "PyHunter Test Feed",
+      "first_seen": "2026-11-10T08:00:00Z",
+      "last_seen": "2026-11-15T10:00:00Z",
+      "expires_at": "2027-01-01T00:00:00Z",
+      "tags": ["brute-force", "test"],
+      "reference": "https://example.test/intelligence/198.51.100.23",
+      "is_test_indicator": true
+    },
+    {
+      "indicator": "suspicious-example.test",
+      "type": "domain",
+      "threat_type": "simulated_phishing_domain",
+      "confidence": 85,
+      "source_reliability": 0.90,
+      "source": "PyHunter Test Feed",
+      "first_seen": "2026-11-10T08:00:00Z",
+      "last_seen": "2026-11-15T10:00:00Z",
+      "expires_at": "2027-01-01T00:00:00Z",
+      "tags": ["phishing", "test"],
+      "reference": "https://example.test/intelligence/suspicious-example",
+      "is_test_indicator": true
+    }
+  ]
+}

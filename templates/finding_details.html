@@ -1,0 +1,42 @@
+<section class="panel investigation-details" aria-label="Investigation details">
+  <div class="panel-heading"><div><p class="eyebrow">EVIDENCE AND CONTEXT</p><h2>Investigation detail</h2></div></div>
+  {% if results.evidence_files %}
+  <h3>Evidence sources and integrity</h3>
+  <div class="table-wrap"><table><thead><tr><th>Source</th><th>Evidence file</th><th>Size</th><th>SHA-256</th><th>Hash status</th></tr></thead><tbody>
+    {% for file in results.evidence_files %}<tr><td>{{ file.source_type }}</td><td>{{ file.evidence_ref }}</td><td>{{ file.size_bytes or 'Not available' }}</td><td class="mono">{{ file.sha256 or 'Not available' }}</td><td>{{ file.hash_status }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% endif %}
+  {% for alert in results.alerts %}
+  <article class="finding-detail">
+    <h3>{{ alert.title }} <span class="count">{{ alert.severity }}</span></h3>
+    <p class="muted">{{ alert.alert_id }} · {{ alert.rule_id }} · {{ alert.source_ip or 'Source IP unavailable' }}</p>
+    <h4>Why this alert fired</h4><p>{{ alert.detection_explanation.summary }}</p>
+    <details><summary>Detection measurements and configured values</summary>
+      <div class="table-wrap"><table><tbody>{% for key, value in alert.detection_explanation.items() %}{% if key not in ['summary', 'kind'] %}<tr><th>{{ key|replace('_', ' ')|title }}</th><td>{{ value if value is not none and value != '' else 'Not available' }}</td></tr>{% endif %}{% endfor %}</tbody></table></div>
+    </details>
+    <h4>Related evidence <span class="count">{{ alert.evidence_records|length }}</span></h4>
+    {% for record in alert.evidence_records %}
+    <details class="evidence-record"><summary>{{ record.kind }} · {{ record.event_id }} · {{ record.timestamp }} · {{ record.evidence_ref }}</summary>
+      <div class="table-wrap"><table><tbody>{% for key, value in record.fields.items() %}<tr><th>{{ key }}</th><td>{{ value }}</td></tr>{% endfor %}</tbody></table></div>
+      <details><summary>Inspect normalized and original record data</summary><h5>Normalized event</h5><pre>{{ record.normalized_data|tojson(indent=2) }}</pre><h5>Original evidence record</h5><pre>{{ record.original_data|tojson(indent=2) if record.original_data is mapping else record.original_data }}</pre></details>
+    </details>
+    {% else %}<p class="muted">No related event records resolved.</p>{% endfor %}
+    {% if alert.unresolved_event_count %}<p class="report-warning">{{ alert.unresolved_event_count }} related event reference(s) could not be resolved: {{ alert.unresolved_event_ids|join(', ') }}</p>{% endif %}
+    <h4>Related timeline</h4>
+    {% if alert.related_timeline %}<div class="table-wrap"><table><thead><tr><th>UTC timestamp</th><th>Source</th><th>Event</th><th>Event ID</th><th>Evidence file</th></tr></thead><tbody>{% for event in alert.related_timeline %}<tr><td>{{ event.timestamp }}</td><td>{{ event.source_type }}</td><td>{{ event.event_type }}</td><td class="mono">{{ event.event_id }}</td><td>{{ event.evidence_ref or 'Not available' }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted">No related events have comparable, timezone-aware timestamps.</p>{% endif %}
+    {% if alert.related_timeline_unordered %}<p class="muted">{{ alert.related_timeline_unordered|length }} related event(s) with missing or unknown timezone are shown above as evidence, but not placed in chronological order.</p>{% endif %}
+    <h4>Threat intelligence</h4><p>Mode: {{ alert.intelligence_view.mode }}</p>
+    {% if alert.intelligence_view.virustotal %}<div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Type</th><th>Provider</th><th>Reputation</th><th>Lookup status</th><th>Cache</th><th>Confidence</th><th>Retrieved</th><th>Reason</th></tr></thead><tbody>{% for item in alert.intelligence_view.virustotal %}<tr><td class="mono">{{ item.indicator }}</td><td>{{ item.type }}</td><td>{{ item.provider }}</td><td>{{ item.reputation }}</td><td>{{ item.lookup_status }}</td><td>{{ item.cache_status }}</td><td>{{ item.confidence }}</td><td>{{ item.retrieved_at }}</td><td>{{ item.reason }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted">No VirusTotal indicator results are associated with this finding.</p>{% endif %}
+    <h5>Local IOC matches</h5>{% if alert.intelligence_view.local_ioc_matches %}<div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Type</th><th>Provider</th><th>Confidence</th><th>Matched field</th></tr></thead><tbody>{% for item in alert.intelligence_view.local_ioc_matches %}<tr><td>{{ item.indicator }}</td><td>{{ item.type }}</td><td>{{ item.provider }}</td><td>{{ item.confidence }}</td><td>{{ item.matched_field }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted">No local IOC match.</p>{% endif %}
+    <h4>MITRE ATT&CK mapping</h4>{% if alert.attack_mapping.techniques %}<ul>{% for item in alert.attack_mapping.techniques %}<li>{{ item.technique_id }} — {{ item.technique_name }} ({{ item.tactic }}){% if item.url %} · <a href="{{ item.url }}" rel="noopener noreferrer" target="_blank">ATT&CK reference</a>{% endif %}</li>{% endfor %}</ul>{% else %}<p class="muted">No mapping available.</p>{% endif %}
+    <h4>Risk score and explanation</h4><p>{{ alert.risk_assessment.score }} / 100 · {{ alert.risk_assessment.level }} · priority heuristic, not probability</p>
+    {% if alert.risk_assessment.breakdown %}<div class="table-wrap"><table><thead><tr><th>Factor</th><th>Points</th><th>Reason</th></tr></thead><tbody>{% for item in alert.risk_assessment.breakdown %}<tr><td>{{ item.factor }}</td><td>{{ item.points }}</td><td>{{ item.reason }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+    <h4>Correlation findings</h4><p>{{ alert.correlation.reason }} · Sources: {{ alert.correlation.source_types|join(', ') if alert.correlation.source_types else 'Not available' }}</p>
+    <h4>Defensive recommendations</h4><ul>{% for item in alert.recommendations %}<li>{{ item }}</li>{% else %}<li>Review the underlying evidence and validate the finding.</li>{% endfor %}</ul>
+  </article>
+  {% endfor %}
+  <h3>Investigation timeline (comparable timestamps)</h3>
+  {% if results.timeline %}<div class="table-wrap"><table><thead><tr><th>Timestamp (UTC)</th><th>Source</th><th>Event</th><th>Event ID</th><th>Evidence file</th></tr></thead><tbody>{% for event in results.timeline %}<tr><td>{{ event.timestamp }}</td><td>{{ event.source_type }}</td><td>{{ event.event_type }}</td><td class="mono">{{ event.event_id }}</td><td>{{ event.evidence_ref or 'Not available' }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted">No timezone-aware event timestamps are available to order.</p>{% endif %}
+  {% if results.timeline_unordered %}<details><summary>{{ results.timeline_unordered|length }} event(s) without chronological certainty</summary><ul>{% for event in results.timeline_unordered %}<li>{{ event.timestamp or 'Timestamp unavailable' }} · {{ event.source_type }} · {{ event.event_id }} · {{ event.ordering_status }}</li>{% endfor %}</ul></details>{% endif %}
+  <h3>Investigation limitations</h3><ul>{% for item in results.limitations %}<li>{{ item }}</li>{% endfor %}</ul>
+</section>

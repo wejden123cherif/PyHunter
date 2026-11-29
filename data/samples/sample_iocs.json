@@ -1,0 +1,16 @@
+{
+  "feed_name": "PyHunter Sample IOC Feed",
+  "feed_version": "1.0",
+  "description": "Synthetic indicators for local demonstration only.",
+  "indicators": [
+    {
+      "indicator": "203.0.113.77",
+      "type": "ip",
+      "threat_type": "simulated_ssh_brute_force_source",
+      "confidence": 96,
+      "source_reliability": 0.9,
+      "source": "PyHunter Sample Feed",
+      "tags": ["synthetic", "ssh", "test"]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+scapy
+PyYAML
+requests
+Flask
+python-evtx
+python-dotenv
+tzdata

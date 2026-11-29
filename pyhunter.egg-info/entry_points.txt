@@ -1,0 +1,2 @@
+[console_scripts]
+pyhunter = pyhunter.cli:main

@@ -1,0 +1,4 @@
+Nov 15 11:04:01 ubuntu sshd[3234]: Failed password for deploy from 192.0.2.10 port 42221 ssh2
+Nov 15 11:04:06 ubuntu sshd[3235]: Accepted publickey for analyst from 192.0.2.22 port 42222 ssh2
+Nov 15 11:04:12 ubuntu sshd[3236]: Failed password for test from 192.0.2.11 port 42223 ssh2
+Nov 15 11:04:18 ubuntu sshd[3237]: Accepted password for operator from 192.0.2.22 port 42224 ssh2

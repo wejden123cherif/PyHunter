@@ -1,0 +1,53 @@
+rules:
+  - rule_id: PYH-001
+    title: Possible SSH brute-force activity
+    enabled: true
+    data_source: linux_auth
+    detection_type: ssh_brute_force
+    threshold: 5
+    window_minutes: 5
+    severity: high
+    technique: T1110
+    description: Repeated failed SSH authentication attempts from one source.
+  - rule_id: PYH-002
+    title: Possible port scanning activity
+    enabled: true
+    data_source: pcap
+    detection_type: port_scan
+    threshold: 8
+    window_minutes: 1
+    severity: medium
+    technique: T1046
+    description: One source contacted many distinct destination ports.
+  - rule_id: PYH-003
+    title: Repeated Windows logon failures
+    enabled: true
+    data_source: windows_evtx
+    detection_type: windows_auth_failure
+    threshold: 5
+    window_minutes: 5
+    severity: medium
+    technique: T1110
+    description: Repeated Windows Event ID 4625 failures.
+  - rule_id: PYH-004
+    title: Possible RDP authentication brute force
+    enabled: true
+    data_source: windows_evtx
+    detection_type: rdp_brute_force
+    threshold: 5
+    window_minutes: 5
+    severity: high
+    technique: T1110
+    description: Repeated Event ID 4625 failures with RemoteInteractive logon type 10.
+  - rule_id: PYH-005
+    title: High-entropy DNS label
+    enabled: true
+    data_source: pcap
+    detection_type: dns_entropy
+    threshold: 1
+    window_minutes: 1
+    severity: medium
+    technique: T1071.004
+    description: Long DNS label with elevated Shannon entropy; investigate, not proof of tunneling.
+    entropy_threshold: 3.5
+    minimum_label_length: 12
