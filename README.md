@@ -206,9 +206,5 @@ Skills demonstrated include security log and packet parsing; event normalization
 
 - The local `.env`, account database, intelligence cache, and generated reports are ignored by Git. `.env.example` contains placeholders only. A scan of tracked files found no API-key, access-token, or private-key patterns, and no `.env` file appears in the Git history examined for this checkout.
 - Sample PCAP, EVTX, log, and IOC data are tracked project assets. Before publishing or distributing them, verify that each is synthetic or authorized, sanitized, and licensed for redistribution. Avoid including real user logs, credentials, personal data, or confidential indicators in reports or commits.
-- The dashboard is designed for local academic use. Do not expose it directly to the public internet without a separate production security review and deployment hardening.
-- SHA-256 hashes are useful integrity identifiers but are not a substitute for acquisition records, secure evidence storage, access logs, signed manifests, or documented custody transfers.
-- Git history includes commits attributed to Maram Raboudi and Wejden Cherif, using personal-email and GitHub noreply identities. Review the public-facing email attribution before publication; changing historical commit identity requires deliberate history rewriting. No root `LICENSE` file was present in this checkout, so add an appropriate license before inviting reuse or redistribution.
-- `pyhunter.egg-info/` packaging metadata is tracked and currently modified alongside the implementation. Regenerate and review it from the final package configuration before creating a release, or stop tracking generated metadata if that is the project's packaging policy.
 
 Created by **Wejden Cherif** for the CyberOps Project 2 academic work at TEK-UP University. See the [repository history](https://github.com/wejden123cherif/PyHunter/commits/main) for commit-level attribution.
